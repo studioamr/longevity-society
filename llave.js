@@ -25,7 +25,7 @@ function crearLlave(cv){
  // grabado
  const grabado=(txt,n)=>{const c=document.createElement('canvas');c.width=1536;c.height=640;const x=c.getContext('2d');x.clearRect(0,0,1536,640);x.fillStyle='#1c0f06';x.textAlign='center';try{x.fontStretch='expanded'}catch{}x.font='500 118px Archivo';txt.forEach((t,i)=>x.fillText(t,768,170+i*140));x.font='500 84px Archivo';x.fillText(n,768,560);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(1.24,.5167),new THREE.MeshStandardMaterial({transparent:true,roughness:.8,metalness:.3,polygonOffset:true,polygonOffsetFactor:-2}));gr.position.set(0,-1.17,.0945);g.add(gr);
- document.fonts.load('500 118px Archivo').then(()=>{gr.material.map=grabado(['The Longevity','Society'],'Tu nombre');gr.material.needsUpdate=true});
+ document.fonts.load('500 118px Archivo').then(()=>{gr.material.map=grabado(['The Longevity','Society'],'Your name');gr.material.needsUpdate=true});
  const k=new THREE.DirectionalLight(0xffe7c4,.55);k.position.set(-3,4,5);es.add(k);
  let w=0,h=0;return e=>{const a=cv.clientWidth,b=cv.clientHeight;if(a!==w||b!==h){w=a;h=b;r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   const v=w/h<.85;cam.position.set(0,v?-1.12:0,v?25:10.4);

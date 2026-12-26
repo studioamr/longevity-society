@@ -59,8 +59,8 @@ let yA=0;const tapa=$('.tapa');const pt=()=>{const y=scrollY;if(Math.abs(y-yA)>5
 
 /* solicitud */
 $('#forma').onsubmit=e=>{e.preventDefault();const f=e.target,x=[f.nombre,f.ciudad,f.contacto].filter(i=>{const m=!i.value.trim();i.setAttribute('aria-invalid',m);return m});
- if(x.length){$('#estado').textContent='Falta: '+x.map(i=>({nombre:'tu nombre',ciudad:'tu ciudad',contacto:'cómo contactarte'})[i.name]).join(', ')+'.';x[0].focus();return}
- const v=n=>f[n].value.trim(),t=`Solicitud de entrada\n${v('nombre')}, ${v('ciudad')}\n${v('contacto')}${v('presenta')?`\nPresenta: ${v('presenta')}`:''}${v('noventa')?`\nA los noventa: ${v('noventa')}`:''}`;
- if(CONFIG.whatsapp){open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`,'_blank','noopener');$('#estado').textContent='Se abrió WhatsApp con tu solicitud lista para enviar.'}
- else $('#estado').textContent=`Tu solicitud está lista, pero todavía no se envía: falta conectar el contacto del club.\n\n${t}`};
+ if(x.length){$('#estado').textContent='Please add '+x.map(i=>({nombre:'your name',ciudad:'your city',contacto:'an email or phone number'})[i.name]).join(', ')+'.';x[0].focus();return}
+ const v=n=>f[n].value.trim(),t=`Membership application\n${v('nombre')}, ${v('ciudad')}\n${v('contacto')}${v('presenta')?`\nReferred by: ${v('presenta')}`:''}${v('noventa')?`\nIn twenty years: ${v('noventa')}`:''}`;
+ if(CONFIG.whatsapp){open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`,'_blank','noopener');$('#estado').textContent='WhatsApp is open with your application ready to send.'}
+ else $('#estado').textContent=`Your application is ready but has not been sent. The club’s contact line is not connected yet.\n\n${t}`};
 document.fonts.ready.then(()=>{parte();recorre(st.progress);ScrollTrigger.refresh()});let rz,an=innerWidth;addEventListener('resize',()=>{if(innerWidth===an)return;an=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{parte();const v=viva;viva=-1;salas.forEach(s=>gsap.set(s,{autoAlpha:0}));recorre(st.progress)},200)});
