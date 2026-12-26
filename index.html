@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Longevity Society, club privado</title>
+<meta name="description" content="Un club privado para personas que quieren vivir muchos años, y vivirlos bien acompañadas.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d0b0a">
+<link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css"></head><body class="cerrada">
+<a class="saltar" href="#entrada">Ir a la solicitud</a>
+<header class="tapa"><a href="#casa" class="nombre">The Longevity Society</a><nav aria-label="Principal"><a href="#llave">La llave</a><a href="#ano">El año</a><a href="#entrada">Solicitar entrada</a></nav></header>
+<main>
+<section id="casa" aria-label="Recorrido por el club"><div class="fijo">
+ <canvas id="lienzo" aria-hidden="true"></canvas><img class="respaldo" src="img/puerta-m.webp" alt="" hidden>
+ <div class="frente"><h1><span>The Longevity </span><span>Society</span></h1><div class="pie"><p>Un club privado para quienes piensan vivir muchos años, y vivirlos bien.</p><button id="abrir" type="button">Entrar al club</button></div></div>
+ <div class="salas" id="salas"></div>
+ <ol class="indice" id="indice" aria-label="Salas"></ol>
+</div></section>
+
+<section class="credo"><p>No es un edificio. Es una mesa, un médico, un entrenador y un grupo de amigos que te acompañan <span>todo el año, en cualquier ciudad.</span></p></section>
+
+<section id="llave"><div class="fijo"><canvas id="objeto" aria-hidden="true"></canvas>
+ <h2>Una llave,<br>una persona</h2>
+ <div class="abre"><p>Menos de 300 llaves. La tuya lleva tu nombre, no se presta y abre todo esto.</p>
+ <dl id="abre"></dl></div></div></section>
+
+<section id="ano"><div class="fijo"><h2>Un año de miembro</h2><div class="hojas" id="hojas"></div></div>
+ <p class="letra">Itinerario previsto para 2027. Las carreras pertenecen a sus organizadores y el club no está afiliado a ellas. Cada salida se confirma con los miembros antes de reservar.</p></section>
+
+<section id="entrada"><div class="como"><h2>Cómo se entra</h2><ol><li><b>Nos escribes</b><p>O te presenta alguien que ya es miembro.</p></li><li><b>Conversamos</b><p>Una hora, sin prisa. Queremos saber cómo vives y cómo quieres vivir. Ahí hablamos de la cuota.</p></li><li><b>Recibes tu llave</b><p>Y un lugar en la próxima mesa.</p></li></ol></div>
+ <form id="forma" novalidate><h3>Solicitar entrada</h3>
+ <label>Nombre<input name="nombre" autocomplete="name"></label><label>Ciudad<input name="ciudad" autocomplete="address-level2"></label><label>Correo o teléfono<input name="contacto" autocomplete="email"></label>
+ <label>¿Quién te presenta? <i>Opcional</i><input name="presenta"></label>
+ <label>¿Qué quieres seguir haciendo a los noventa?<textarea name="noventa" rows="3"></textarea></label>
+ <button type="submit">Preparar solicitud</button><p id="estado" role="status"></p></form></section>
+</main>
+<footer><p>The Longevity Society</p><p>Club en formación. Primeras llaves en 2027.</p><p>Imágenes ilustrativas. La atención de salud la dan profesionales independientes y autorizados.</p></footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="vendor/three.min.js"></script>
+<script src="datos.js"></script><script src="casa.js"></script><script src="llave.js"></script><script src="app.js"></script></body></html>
